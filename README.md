@@ -1,4 +1,4 @@
-# Microservices-Task â€“ Dockerized Node.js Microservices
+# Microservices-Task Dockerized Node.js Microservices
 
 Four Node.js (Express) microservices containerized with Docker and orchestrated with Docker Compose.
 
@@ -14,14 +14,14 @@ All services join the bridge network `microservices-net`, so the gateway reaches
 ## Project Structure
 ```
 .
-â”œâ”€â”€ docker-compose.yml
-â”œâ”€â”€ README.md
-â”œâ”€â”€ Screenshot/
-â””â”€â”€ Microservices/
-    â”œâ”€â”€ user-service/       (app.js, package.json, Dockerfile)
-    â”œâ”€â”€ product-service/
-    â”œâ”€â”€ order-service/
-    â””â”€â”€ gateway-service/
+|-- docker-compose.yml
+|-- README.md
+|-- Screenshot/
++-- Microservices/
+    |-- user-service/       (app.js, package.json, Dockerfile)
+    |-- product-service/
+    |-- order-service/
+    |-- gateway-service/
 ```
 
 ## Dockerfile (same pattern for every service)
@@ -52,9 +52,9 @@ Add `-d` to run in the background. Stop and remove everything with `docker-compo
 | User | `curl.exe http://localhost:3000/users` |
 | Product | `curl.exe http://localhost:3001/products` |
 | Order | `curl.exe http://localhost:3002/orders` |
-| Gateway â€“ users | `curl.exe http://localhost:3003/api/users` |
-| Gateway â€“ products | `curl.exe http://localhost:3003/api/products` |
-| Gateway â€“ orders | `curl.exe http://localhost:3003/api/orders` |
+| Gateway - users | `curl.exe http://localhost:3003/api/users` |
+| Gateway - products | `curl.exe http://localhost:3003/api/products` |
+| Gateway - orders | `curl.exe http://localhost:3003/api/orders` |
 | Health (any service) | `curl.exe http://localhost:<port>/health` |
 
 Create an order through the gateway (PowerShell):
@@ -66,13 +66,13 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3003/api/orders -ContentTyp
 Gateway requests (port 3003) are forwarded to the internal services over the Docker network, so they return the same data as the direct service ports.
 
 ## Troubleshooting
-- **Cannot connect to the Docker daemon** â€“ start Docker Desktop and wait until it is running.
-- **Port already in use** â€“ stop the process using the port, or change the host port in `docker-compose.yml` (e.g. `"4000:3000"`).
-- **Gateway returns "Error fetching ..."** â€“ the target service is down; check `docker ps` and `docker-compose logs <service>`.
-- **Changes not applied** â€“ rebuild with `docker-compose up --build`.
-- **Stale containers/networks** â€“ run `docker-compose down --remove-orphans`, then start again.
-- **`docker-compose` not found** â€“ use `docker compose` (with a space).
-- **JSON error with curl on PowerShell** â€“ use `Invoke-RestMethod` as shown above.
+- **Cannot connect to the Docker daemon** - start Docker Desktop and wait until it is running.
+- **Port already in use** - stop the process using the port, or change the host port in `docker-compose.yml` (e.g. `"4000:3000"`).
+- **Gateway returns "Error fetching ..."** - the target service is down; check `docker ps` and `docker-compose logs <service>`.
+- **Changes not applied** - rebuild with `docker-compose up --build`.
+- **Stale containers/networks** - run `docker-compose down --remove-orphans`, then start again.
+- **`docker-compose` not found** - use `docker compose` (with a space).
+- **JSON error with curl on PowerShell** - use `Invoke-RestMethod` as shown above.
 
 ## Screenshots
 
@@ -91,20 +91,20 @@ Gateway requests (port 3003) are forwarded to the internal services over the Doc
 ### Docker Desktop
 ![docker desktop](Screenshot/dockerdesktop.png)
 
-### User service – http://localhost:3000/users
+### User service - http://localhost:3000/users
 ![user](Screenshot/localhost3000users.png)
 
-### Product service – http://localhost:3001/products
+### Product service - http://localhost:3001/products
 ![product](Screenshot/localhost3001products.png)
 
-### Order service – http://localhost:3002/orders
+### Order service - http://localhost:3002/orders
 ![order](Screenshot/httplocalhost3002orders.png)
 
-### Gateway – http://localhost:3003/api/users
+### Gateway - http://localhost:3003/api/users
 ![gateway users](Screenshot/httplocalhost3003apiusers.png)
 
-### Gateway – http://localhost:3003/api/products
+### Gateway - http://localhost:3003/api/products
 ![gateway products](Screenshot/httplocalhost3003apiproducts.png)
 
-### Gateway – http://localhost:3003/api/orders
+### Gateway - http://localhost:3003/api/orders
 ![gateway orders](Screenshot/httplocalhost3003apiorders.png)
